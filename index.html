@@ -1,396 +1,295 @@
-﻿﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>宇航员dale | AstronautDale</title>
-    <meta name="description" content="PKU信科电子大四在读，摸鱼摆烂人，社牛音游人一枚，江湖绰号qlb">
-    <meta name="keywords" content="音游，摄影，硬件，排球，PKU，个人主页">
-    <meta name="format-detection" content="telephone=no">
-    
-    <!-- 网站图标 -->
-    <link rel="shortcut icon" href="assets/images/favicon.ico">
-    
-    <!-- 样式表 -->
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
-    
-    <!-- 检测旧浏览器 -->
-    <script type="text/javascript">
-        if (!!window.ActiveXObject || "ActiveXObject" in window) {
-            alert('朋友，上古浏览器不支持呢~请使用现代浏览器访问');
-        }
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宇航员dale | AstronautDale</title>
+  <meta name="description" content="宇航员dale 的个人主页。这里有我的摄影作品、音游记录、个人博客，还有 maimai 小游戏、查询工具和舞萌数据下载。">
+  <link rel="icon" href="assets/icons/astronaut.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/main.js"></script>
 </head>
+<body id="home">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
 
-<body>
-    <!-- 雪花容器 -->
-    <div class="snowflakes-container"></div>
-    
-    <!-- 项目导航栏 -->
-    <nav class="project-nav">
-        <div class="container">
-            <div class="project-nav-content">
-                <h3 class="project-nav-title">
-                    <i class="fa fa-rocket"></i> 我的项目
-                </h3>
-                <div class="project-nav-links">
-                    <a href="https://blog.dale2003.cn" target="_blank">
-                        <i class="fa fa-edit"></i> 个人博客
-                    </a>
-                    <a href="https://maidle.dale2003.cn" target="_blank">
-                        <i class="fa fa-gamepad"></i> maidle小游戏
-                    </a>
-                    <a href="https://maimai.dale2003.cn" target="_blank">
-                        <i class="fa fa-music"></i> maimai曲目信息查询
-                    </a>
-                    <a href="https://b50.dale2003.cn" target="_blank">
-                        <i class="fa fa-bar-chart"></i> maimai游玩数据查询
-                    </a>
-                </div>
-            </div>
-        </div>
-    </nav>
-    
-    <!-- 页面主体 -->
-    <div class="page-wrapper">
-        <!-- 头部区域 -->
-        <header class="header" style="background-image: url('https://api.zbcode.cn/fj/rand.php')">
-            <div class="header-content">
-                <h1 class="fade-in">宇航员dale的个人空间</h1>
-                <div class="typed-text"></div>
-            </div>
-        </header>
-        
-        <!-- 主要内容区域 -->
-        <main class="container">
-            <div class="layout">
-                <!-- 侧边栏 -->
-                <aside class="sidebar">
-                    <!-- 个人资料卡片 -->
-                    <div class="card profile-card fade-in">
-                        <div class="card-body">
-                            <img class="avatar" src="assets/images/avatar.jpg" alt="宇航员dale头像">
-                            <h2 class="name">AstronautDale</h2>
-                            <p class="bio">PKU信科电子大二在读，摸鱼摆烂人，社牛音游人一枚，江湖绰号qlb</p>
-                        </div>
-                    </div>
-                    
-                    <!-- 一言卡片 -->
-                    <div class="card fade-in">
-                        <div class="card-header">
-                            <i class="fa fa-bullhorn"></i> 一言
-                        </div>
-                        <div class="card-body">
-                            <div id="hitokoto"></div>
-                        </div>
-                    </div>
-                    
-                    <!-- 今日诗词卡片 -->
-                    <div class="card fade-in">
-                        <div class="card-header">
-                            <i class="fa fa-calendar"></i> 今日诗词
-                        </div>
-                        <div class="card-body">
-                            <div id="jinrishici-sentence"></div>
-                        </div>
-                    </div>
-                    
-                    <!-- 站点信息卡片 -->
-                    <div class="card fade-in">
-                        <div class="card-header">
-                            <i class="fa fa-line-chart"></i> 站点信息
-                        </div>
-                        <div class="card-body">
-                            <div class="site-stats">
-                                <div class="stat-item">
-                                    <span>本站访客数:</span>
-                                    <span id="busuanzi_value_site_uv"></span>
-                                </div>
-                                <div class="stat-item">
-                                    <span>本站总访问量:</span>
-                                    <span id="busuanzi_value_site_pv"></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- 音乐播放器卡片 -->
-                    <div class="card fade-in">
-                        <div class="card-header">
-                            <i class="fa fa-music"></i> 我喜欢的音乐
-                        </div>
-                        <div class="card-body">
-                            <meting-js auto="https://y.qq.com/n/ryqq/playlist/2016391989.html"></meting-js>
-                            <div class="music-player">
-                                <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:100%;overflow:hidden;background:transparent;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/cn/playlist/%E5%8D%8E%E8%AF%AD/pl.u-BNA6Yl3F1z2kedG"></iframe>
-                            </div>
-                        </div>
-                    </div>
-                </aside>
-                
-                <!-- 主要内容 -->
-                <section class="main-content">
-                    <div class="card fade-in">
-                        <div class="card-body">
-                            <!-- 爱好部分 -->
-                                                        <!-- 舞萌资源站部分 -->
-                                                        <h2><i class="fa fa-database"></i> 舞萌资源站</h2>
-                                                        <div class="maimai-resource">
-                                                                <ul>
-                                                                        <li>
-                                                                                <b>定数变化表</b>：<a href="assets/json/dschange.json" download>点击下载 dschange.json</a><br>
-                                                                                <span>结构示例：</span>
-<pre style="background:#f8f8f8;border:1px solid #eee;padding:8px;font-size:13px;overflow-x:auto;">
-{
-    "8": {
-        "id": "8",
-        "name": "True Love Song",
-        "ds": [
-            { "maimai": 4.0, "maimai PLUS": 4.0, ... },
-            ...
-        ]
-    },
-    ...
-}
-</pre>
-                                                                                <span>说明：以歌曲ID为键，记录每首歌在各版本的定数变化。</span>
-                                                                        </li>
-                                                                        <li>
-                                                                                <b>全部乐曲数据表</b>：<a href="assets/json/more_music_data.json" download>点击下载 more_music_data.json</a><br>
-                                                                                <span>结构示例：</span>
-<pre style="background:#f8f8f8;border:1px solid #eee;padding:8px;font-size:13px;overflow-x:auto;">
-[
-    {
-        "id": "8",
-        "title": "True Love Song",
-        "type": "SD",
-        "ds": [5.0, 7.2, ...],
-        "level": ["5", "7", ...],
-        "cids": [1, 1, ...],
-        "charts": [
-            { "notes": [63, 23, ...], "charter": "-" },
-            ...
-        ]
-    },
-    ...
-]
-</pre>
-                                                                                <span>说明：每首歌的详细数据，包括定数、等级、谱师、note数等。原别名来源：https://www.yuzuchan.moe/api/maimaidx/maimaidxalias，其余基于宇航员猫娘群群友投稿。</span>
-                                                                        </li>
-                                                                        <li>
-                                                                                <b>曲目别名表</b>：<a href="assets/json/music_alias.json" download>点击下载 music_alias.json</a><br>
-                                                                                <span>结构示例：</span>
-<pre style="background:#f8f8f8;border:1px solid #eee;padding:8px;font-size:13px;overflow-x:auto;">
-[
-    {
-        "Name": "True Love Song",
-        "IsVotable": true,
-        "SongID": 8,
-        "Alias": ["true love song", "会员制餐厅", ...]
-    },
-    ...
-]
-</pre>
-                                                                                <span>说明：每首歌的别名列表，便于搜索。</span>
-                                                                        </li>
-                                                                </ul>
-                                                        </div>
-                                                        <hr>
-                            <h2><i class="fa fa-star"></i> 爱好</h2>
-                            <div class="skill-bars">
-                                <div class="skill-bar">
-                                    <div class="skill-bar-name">
-                                        <span>音游</span>
-                                        <span>75%</span>
-                                    </div>
-                                    <div class="skill-bar-container">
-                                        <div class="skill-bar-fill" data-width="75%" style="background: linear-gradient(to right, #FF0066 0%, #FF00CC 100%)"></div>
-                                    </div>
-                                </div>
-                                
-                                <div class="skill-bar">
-                                    <div class="skill-bar-name">
-                                        <span>摄影</span>
-                                        <span>70%</span>
-                                    </div>
-                                    <div class="skill-bar-container">
-                                        <div class="skill-bar-fill" data-width="70%" style="background: linear-gradient(to right, #9900FF 0%, #CC66FF 100%)"></div>
-                                    </div>
-                                </div>
-                                
-                                <div class="skill-bar">
-                                    <div class="skill-bar-name">
-                                        <span>硬件</span>
-                                        <span>40%</span>
-                                    </div>
-                                    <div class="skill-bar-container">
-                                        <div class="skill-bar-fill" data-width="40%" style="background: linear-gradient(to right, #2196F3 0%, #42A5F5 100%)"></div>
-                                    </div>
-                                </div>
-                                
-                                <div class="skill-bar">
-                                    <div class="skill-bar-name">
-                                        <span>排球</span>
-                                        <span>50%</span>
-                                    </div>
-                                    <div class="skill-bar-container">
-                                        <div class="skill-bar-fill" data-width="50%" style="background: linear-gradient(to right, #00BCD4 0%, #80DEEA 100%)"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <hr>
-                            
-                            <!-- 摄影作品部分 -->
-                            <h2><i class="fa fa-camera"></i> 摄影作品</h2>
-                            <div class="gallery">
-                                <div class="gallery-item">
-                                    <a href="assets/images/p1.jpg" data-fancybox="gallery">
-                                        <img src="assets/images/p1.jpg" alt="摄影作品1">
-                                    </a>
-                                </div>
-                                <div class="gallery-item">
-                                    <a href="assets/images/p2.jpg" data-fancybox="gallery">
-                                        <img src="assets/images/p2.jpg" alt="摄影作品2">
-                                    </a>
-                                </div>
-                                <div class="gallery-item">
-                                    <a href="assets/images/p3.jpg" data-fancybox="gallery">
-                                        <img src="assets/images/p3.jpg" alt="摄影作品3">
-                                    </a>
-                                </div>
-                                <div class="gallery-item">
-                                    <a href="assets/images/p4.jpg" data-fancybox="gallery">
-                                        <img src="assets/images/p4.jpg" alt="摄影作品4">
-                                    </a>
-                                </div>
-                                <div class="gallery-item">
-                                    <a href="assets/images/p5.jpg" data-fancybox="gallery">
-                                        <img src="assets/images/p5.jpg" alt="摄影作品5">
-                                    </a>
-                                </div>
-                                <div class="gallery-item">
-                                    <a href="assets/images/p6.jpg" data-fancybox="gallery">
-                                        <img src="assets/images/p6.jpg" alt="摄影作品6">
-                                    </a>
-                                </div>
-                                <div class="gallery-item">
-                                    <a href="assets/images/p7.jpg" data-fancybox="gallery">
-                                        <img src="assets/images/p7.jpg" alt="摄影作品7">
-                                    </a>
-                                </div>
-                                <div class="gallery-item">
-                                    <a href="assets/images/p8.jpg" data-fancybox="gallery">
-                                        <img src="assets/images/p8.jpg" alt="摄影作品8">
-                                    </a>
-                                </div>
-                            </div>
-                            
-                            <div class="video-container fade-in">
-                                <iframe src="//player.bilibili.com/player.html?aid=263805785&bvid=BV1ee411w7k9&cid=926012345&page=1" scrolling="no" frameborder="no" allowfullscreen="true"></iframe>
-                            </div>
-                            
-                            <hr>
-                            
-                            <!-- 音游成就部分 -->
-                            <h2><i class="fa fa-gamepad"></i> 音游成就</h2>
-                            <div class="gallery">
-                                <div class="gallery-item">
-                                    <a href="assets/images/g1.jpg" data-fancybox="games">
-                                        <img src="assets/images/g1.jpg" alt="音游成就1">
-                                    </a>
-                                </div>
-                                <div class="gallery-item">
-                                    <a href="assets/images/g2.jpg" data-fancybox="games">
-                                        <img src="assets/images/g2.jpg" alt="音游成就2">
-                                    </a>
-                                </div>
-                                <div class="gallery-item">
-                                    <a href="assets/images/g3.jpg" data-fancybox="games">
-                                        <img src="assets/images/g3.jpg" alt="音游成就3">
-                                    </a>
-                                </div>
-                            </div>
-                            
-                            <div class="video-section">
-                                <div class="video-container fade-in">
-                                    <iframe src="//player.bilibili.com/player.html?aid=518124707&bvid=BV1mg411p7PM&cid=902609266&page=1" scrolling="no" frameborder="no" allowfullscreen="true"></iframe>
-                                </div>
-                                <div class="video-container fade-in">
-                                    <iframe src="//player.bilibili.com/player.html?aid=817482505&bvid=BV1pG4y1t7Jn&cid=884613859&page=1" scrolling="no" frameborder="no" allowfullscreen="true"></iframe>
-                                </div>
-                                <div class="video-container fade-in">
-                                    <iframe src="//player.bilibili.com/player.html?aid=860238651&bvid=BV1RG4y1o7zs&cid=893064124&page=1" scrolling="no" frameborder="no" allowfullscreen="true"></iframe>
-                                </div>
-                            </div>
-                            
-                            <hr>
-                            
-                            <!-- 个人主页链接部分 -->
-                            <h2><i class="fa fa-link"></i> 个人主页</h2>
-                            <div class="social-links">
-                                <a href="https://space.bilibili.com/508082748?spm_id_from=333.1007.0.0" target="_blank" title="哔哩哔哩">
-                                    <img src="assets/images/bili.png" alt="哔哩哔哩">
-                                </a>
-                                <a href="https://github.com/Dale2003" target="_blank" title="GitHub">
-                                    <img src="assets/images/git.jpg" alt="GitHub">
-                                </a>
-                                <a href="https://www.zhihu.com/people/yu-hang-yuan-81-53" target="_blank" title="知乎">
-                                    <img src="assets/images/zhi.png" alt="知乎">
-                                </a>
-                                <a href="https://m.weibo.cn/profile/6356381624" target="_blank" title="微博">
-                                    <img src="assets/images/wei.jpg" alt="微博">
-                                </a>
-                                <a href="https://www.douyin.com/user/MS4wLjABAAAAwH5lh4xW8RNqwhbfXrOVXjPSA6jt-FkBx8OMqj9rtqc" target="_blank" title="抖音">
-                                    <img src="assets/images/dou.jpg" alt="抖音">
-                                </a>
-                                <a href="mailto:dale2003@126.com" title="邮箱">
-                                    <img src="assets/images/email.jpg" alt="邮箱">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </div>
-        </main>
-        
-        <!-- 页脚 -->
-        <footer class="footer">
-            <div class="container">
-                <div class="copyright">&copy; 2021-2025 BY AstronautDale</div>
-                <div class="powered-by">
-                    <span>Powered by </span>
-                    <i class="fa fa-heart" style="color: #ff0066;"></i>
-                    <span> & Passion</span>
-                </div>
-            </div>
-        </footer>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#home">
+        <img src="assets/icons/astronaut.svg" alt="" width="40" height="40">
+        AstronautDale
+      </a>
+      <nav id="navigation" aria-label="主导航">
+        <a href="#home" aria-current="location">首页</a>
+        <a href="#projects">我的项目</a>
+        <a href="#photos">摄影作品</a>
+        <a href="#games">音游成就</a>
+        <a href="#resources">舞萌资源</a>
+      </nav>
+      <div class="toolbar">
+        <button type="button" class="icon-button theme" aria-label="夜间模式" aria-pressed="false" hidden>
+          <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.4A9.2 9.2 0 0 1 9.6 3.2a9 9 0 1 0 11.2 11.2Z"/></svg>
+          <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20m0-16-1.5 1.5m-13 13L4 20"/></svg>
+        </button>
+        <button type="button" class="icon-button menu" aria-label="站点导航" aria-controls="navigation" aria-expanded="false" hidden>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        </button>
+      </div>
     </div>
-    
-    <!-- JavaScript 库 -->
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/instant.page@5.1.0/instantpage.min.js" type="module"></script>
-    
-    <!-- aplayer、meting -->
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="landscape" role="img" aria-label="像素画，戴着橙色围巾的宇航员和橘猫坐在湖边，远处是博雅塔"></div>
+      <div class="wrap">
+        <div class="hello">HELLO, WORLD!<span aria-hidden="true"></span></div>
+        <h1 id="name">宇航员<span>dale</span><svg class="spark" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges">
+          <path fill="#f69b28" d="M10 9h3v5h2v2h2v2h5v3h-5v2h-2v2h-2v5h-3v-5H8v-2H6v-2H1v-3h5v-2h2v-2h2z"/>
+          <path fill="#ffcb4f" d="M24 1h2v5h2v1h3v2h-3v1h-2v5h-2v-5h-2V9h-3V7h3V6h2zM10 16h3v2h2v3h-2v2h-3v-2H8v-3h2z"/>
+        </svg></h1>
+        <p class="intro">北大信科电子，江湖人称 qlb。<br>玩音游、拍照、打排球，也爱折腾硬件。</p>
+        <div class="social">
+          <a href="https://github.com/Dale2003" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9A11.3 11.3 0 0 0 8.4 23c.6.1.8-.2.8-.5v-2.2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.5-2.5-.3-5.2-1.3-5.2-5.7 0-1.2.5-2.2 1.2-3-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.1a11 11 0 0 1 5.7 0C17 5 18 5.4 18 5.4c.6 1.6.2 2.8.1 3.1a4.3 4.3 0 0 1 1.1 3c0 4.4-2.6 5.4-5.1 5.7.4.3.8 1.1.8 2.1v3.2c0 .3.2.6.8.5A11.3 11.3 0 0 0 12 .9Z"/></svg>
+          </a>
+          <a href="https://space.bilibili.com/508082748" target="_blank" rel="noopener" aria-label="哔哩哔哩" title="哔哩哔哩">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="6.3" width="20.4" height="14.6" rx="4" stroke-width="2.4"/><path stroke-width="2.4" d="m6.5 2.5 3.7 3.7m7.3-3.7-3.7 3.7m-6 5.8v3m8.4-3v3"/></svg>
+          </a>
+          <a href="https://www.zhihu.com/people/yu-hang-yuan-81-53" target="_blank" rel="noopener" aria-label="知乎" title="知乎">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.5 6 2l-.9 2.4h6.1v1.9h-3v4h3.9v2H8l-.3 1.8 1-.6 3.6 6-1.9 1.1-2.9-5.2a12.8 12.8 0 0 1-6 7.2L.3 21c3.5-2.2 5.2-5 5.6-8.7H.7v-2h5.4v-4H4.2L2.6 9 .8 8.1A22 22 0 0 0 4 1.5Zm9 3h10v15.4h-5L14.5 23v-3.1H13Zm2.1 2v11.4h1.3v1.2l1.4-1.2h3V6.5Z" fill-rule="evenodd"/></svg>
+          </a>
+          <a href="https://m.weibo.cn/profile/6356381624" target="_blank" rel="noopener" aria-label="微博" title="微博">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 15c0-2.8 3.9-7.2 6.8-8.7 3-1.6 4.4-.4 3.4 2.3 3.8-1.2 6.1-.5 5.2 2.3 2.2.4 4 2 4 4.1 0 3.3-4.7 6.7-10.5 6.7C4.9 21.7 1 19.2 1 15Zm3.1 1.3c.3 2.3 3.5 3.7 7 3.2s6-2.8 5.7-5-3.5-3.7-7-3.2-6 2.8-5.7 5Zm2.8.6c-1.5-3.7 5.3-6.4 6.5-2.4 1.2 3.8-5.3 5.9-6.5 2.4Zm1.4.1c.7.9 2.7-.4 1.8-1.4-.7-.8-2.5.3-1.8 1.4Z"/><path class="icon" d="M15 3a6.7 6.7 0 0 1 8 7.9M15.7 6.4a3.1 3.1 0 0 1 3.7 3.7"/></svg>
+          </a>
+          <a href="https://www.douyin.com/user/MS4wLjABAAAAwH5lh4xW8RNqwhbfXrOVXjPSA6jt-FkBx8OMqj9rtqc" target="_blank" rel="noopener" aria-label="抖音" title="抖音">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1h4a5.6 5.6 0 0 0 5.5 5.6v4A10 10 0 0 1 17 8.9v7.2A7.2 7.2 0 1 1 9.9 9v4a3.2 3.2 0 1 0 3.1 3.1Z"/></svg>
+          </a>
+          <a href="mailto:dale2003@126.com" aria-label="发送邮件" title="dale2003@126.com">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap content">
+      <section id="projects">
+        <h2><img src="assets/icons/folder.svg" alt="">我的项目 <small>Projects</small></h2>
+        <div class="grid projects">
+          <a href="https://blog.dale2003.cn" target="_blank" rel="noopener">
+            <img src="assets/icons/notebook.svg" alt="">
+            <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            <h3>个人博客</h3>
+            <p>技术笔记与生活随笔</p>
+          </a>
+          <a href="https://maidle.dale2003.cn" target="_blank" rel="noopener">
+            <img src="assets/icons/controller.svg" alt="">
+            <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            <h3>Maidle</h3>
+            <p>舞萌 DX 猜歌小游戏</p>
+          </a>
+          <a href="https://maimai.dale2003.cn" target="_blank" rel="noopener">
+            <img src="assets/icons/notes.svg" alt="">
+            <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            <h3>maimai 曲目查询</h3>
+            <p>查曲目、定数和谱面</p>
+          </a>
+          <a href="https://b50.dale2003.cn" target="_blank" rel="noopener">
+            <img src="assets/icons/chart.svg" alt="">
+            <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            <h3>maimai 游玩数据</h3>
+            <p>个人成绩与 Best 50</p>
+          </a>
+        </div>
+      </section>
+
+      <section id="photos">
+        <div class="section-title">
+          <h2><img src="assets/icons/camera.svg" alt="">摄影作品 <small>Photography</small></h2>
+          <button class="text-link more" aria-controls="gallery" aria-expanded="false" hidden>
+            <span>查看全部 8 张</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+          </button>
+        </div>
+        <div class="grid gallery" id="gallery" data-gallery>
+          <a href="assets/images/p1.jpg"><img src="assets/images/thumbs/p1.webp" alt="阳光穿过橘红色的枫叶" loading="lazy"></a>
+          <a href="assets/images/p3.jpg"><img src="assets/images/thumbs/p3.webp" alt="湖面涟漪和塔的倒影" loading="lazy"></a>
+          <a href="assets/images/p7.jpg"><img src="assets/images/thumbs/p7.webp" alt="湖畔一树金黄的秋叶" loading="lazy"></a>
+          <a href="assets/images/p8.jpg"><img src="assets/images/thumbs/p8.webp" alt="落叶间的长毛猫" loading="lazy"></a>
+          <a href="assets/images/p2.jpg"><img src="assets/images/thumbs/p2.webp" alt="两只鸭子游过树影" loading="lazy"></a>
+          <a href="assets/images/p4.jpg"><img src="assets/images/thumbs/p4.webp" alt="红叶背后的斑驳光点" loading="lazy"></a>
+          <a href="assets/images/p5.jpg"><img src="assets/images/thumbs/p5.webp" alt="沿树干攀爬的绿藤" loading="lazy"></a>
+          <a href="assets/images/p6.jpg"><img src="assets/images/thumbs/p6.webp" alt="垂下的绿叶和红果" loading="lazy"></a>
+        </div>
+        <a class="text-link recording" data-video href="https://www.bilibili.com/video/BV1ee411w7k9" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#play"/></svg>摄影视频
+        </a>
+      </section>
+
+      <section id="games">
+        <h2><img src="assets/icons/controller.svg" alt="">音游成就 <small>Rhythm Games</small></h2>
+        <div class="grid scores" data-gallery>
+          <a href="assets/images/g1.jpg"><img src="assets/images/thumbs/g1.webp" loading="lazy" alt="Shadow 成绩 1,000,000，All Perfect"></a>
+          <a href="assets/images/g2.jpg"><img src="assets/images/thumbs/g2.webp" loading="lazy" alt="ouroboros -twin stroke of the end- 成绩 9,902,611，EX+"></a>
+          <a href="assets/images/g3.jpg"><img src="assets/images/thumbs/g3.webp" loading="lazy" alt="R.I.P. 成绩 1,000,000"></a>
+        </div>
+        <div class="recordings">
+          <a class="text-link recording" data-video href="https://www.bilibili.com/video/BV1mg411p7PM" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#play"/></svg>音游视频 01
+          </a>
+          <a class="text-link recording" data-video href="https://www.bilibili.com/video/BV1pG4y1t7Jn" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#play"/></svg>音游视频 02
+          </a>
+          <a class="text-link recording" data-video href="https://www.bilibili.com/video/BV1RG4y1o7zs" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#play"/></svg>音游视频 03
+          </a>
+        </div>
+      </section>
+
+      <section id="resources">
+        <h2><img src="assets/icons/disk.svg" alt="">舞萌资源 <small>Downloads</small></h2>
+        <div class="downloads">
+          <article>
+            <h3>定数变化表</h3>
+            <p>按歌曲 ID 查询各难度在历代版本中的定数变化。</p>
+            <a class="download" href="assets/json/dschange.json" download>
+              <svg class="icon" aria-hidden="true"><use href="#download"/></svg>dschange.json
+            </a>
+            <details>
+              <summary>查看结构示例</summary>
+              <pre><code>{
+  "8": {
+    "id": "8",
+    "name": "True Love Song",
+    "ds": [
+      { "maimai": 4.0, "maimai PLUS": 4.0 }
+    ]
+  }
+}</code></pre>
+            </details>
+          </article>
+          <article>
+            <h3>全部乐曲数据表</h3>
+            <p>包含乐曲信息、定数、等级、谱师及各类音符数量。</p>
+            <a class="download" href="assets/json/more_music_data.json" download>
+              <svg class="icon" aria-hidden="true"><use href="#download"/></svg>more_music_data.json
+            </a>
+            <details>
+              <summary>查看结构示例</summary>
+              <pre><code>[
+  {
+    "id": "8",
+    "title": "True Love Song",
+    "type": "SD",
+    "ds": [5.0, 7.2, 10.2, 12.4],
+    "level": ["5", "7", "10", "12"],
+    "cids": [1, 1, 1, 1],
+    "charts": [
+      { "notes": [63, 23, 8, 2], "charter": "-" },
+      { "notes": [85, 27, 6, 4], "charter": "-" },
+      { "notes": [110, 56, 9, 2], "charter": "-" },
+      { "notes": [263, 14, 19, 6], "charter": "ニャイン" }
+    ],
+    "basic_info": { "bpm": "150", "from": "maimai" }
+  }
+]</code></pre>
+            </details>
+          </article>
+          <article>
+            <h3>曲目别名表</h3>
+            <p>按歌曲 ID 整理的别名，方便用简称和昵称搜歌。</p>
+            <a class="download" href="assets/json/music_alias.json" download>
+              <svg class="icon" aria-hidden="true"><use href="#download"/></svg>music_alias.json
+            </a>
+            <details>
+              <summary>查看结构示例</summary>
+              <pre><code>[
+  {
+    "Name": "True Love Song",
+    "IsVotable": true,
+    "SongID": 8,
+    "Alias": ["true love song", "会员制餐厅", "真的爱情歌", "糖糖", "小管弦乐", "真爱歌", "真爱", "真情歌"]
+  }
+]</code></pre>
+            </details>
+          </article>
+        </div>
+        <p class="credits">曲目别名来自 <a href="https://www.yuzuchan.moe/api/maimaidx/maimaidxalias" target="_blank" rel="noopener">YuzuChan</a> 和宇航员猫娘群的群友投稿。</p>
+      </section>
+
+      <section id="music">
+        <h2><img src="assets/icons/notes.svg" alt="">我喜欢的音乐 <small>Playlists</small></h2>
+        <div class="playlists">
+          <a class="text-link" id="qq" href="https://y.qq.com/n/ryqq/playlist/2016391989.html" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#play"/></svg>QQ 音乐歌单
+          </a>
+          <a class="text-link" id="apple" href="https://music.apple.com/cn/playlist/华语/pl.u-BNA6Yl3F1z2kedG" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#play"/></svg>Apple Music · 华语
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="signature">
+        <img src="assets/images/avatar.jpg" alt="宇航员dale 的头像" width="48" height="48" loading="lazy">
+        <div>
+          <p>阳光下做个孩子，风雨里做个大人。</p>
+          <p lang="en">Be tough in bad times and be true in good times.</p>
+        </div>
+        <a class="text-link to-top" href="#home">回到顶部 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <div class="quotes">
+        <p>一言 <span id="hitokoto">愿你遍历山河，仍觉人间值得。</span></p>
+        <p>今日诗词 <span id="jinrishici-sentence">明月松间照，清泉石上流。</span></p>
+      </div>
+      <div class="copyright">
+        <span>© 2021–<span id="year">2026</span> AstronautDale</span>
+        <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span></span>
+        <span id="busuanzi_container_site_pv" style="display:none">访问量 <span id="busuanzi_value_site_pv"></span></span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="viewer" aria-label="查看原图">
+    <button class="icon-button close" aria-label="关闭" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    <button class="icon-button previous" aria-label="上一张"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+    <img alt="">
+    <button class="icon-button next" aria-label="下一张"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+    <div class="caption">
+      <span aria-live="polite"></span>
+      <a class="icon-button" download aria-label="下载原图"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+    </div>
+  </dialog>
+  <dialog id="player" aria-label="媒体播放器">
+    <div>
+      <a class="text-link" target="_blank" rel="noopener">在原站打开 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <button class="icon-button close" aria-label="关闭" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="media"></div>
+  </dialog>
+  <template id="qq-player">
+    <meta charset="utf-8">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css">
+    <style>
+      body { margin: 8px; font: 14px system-ui, sans-serif; color: #526470; }
+      meting-js:defined + p { display: none; }
+    </style>
+    <meting-js server="tencent" type="playlist" id="2016391989" list-max-height="350px"></meting-js>
+    <p>正在加载歌单，若加载失败请在 QQ 音乐打开。</p>
     <script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/meting@2/dist/Meting.min.js"></script>
-    
-    <!-- 一言、今日诗词 -->
-    <script src="https://v1.hitokoto.cn/?encode=js&select=%23hitokoto" defer></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
-    
-    <!-- 统计 -->
-    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-    
-    <!-- 自定义脚本 -->
-    <script src="assets/js/main.js"></script>
+  </template>
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>

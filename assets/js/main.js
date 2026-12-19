@@ -1,155 +1,167 @@
-/**
- * 主要JavaScript文件
- */
+const root = document.documentElement;
+root.classList.add('js');
+document.querySelector('#year').textContent = new Date().getFullYear();
 
-// 当文档加载完成后执行
-document.addEventListener('DOMContentLoaded', function() {
-  // 初始化打字效果
-  initTyped();
-  
-  // 初始化技能条动画
-  initSkillBars();
-  
-  // 创建雪花效果
-  createSnowflakes();
-  
-  // 添加滚动动画
-  addScrollAnimation();
-  
-  // 初始化Fancybox配置
-  initFancybox();
+const theme = document.querySelector('.theme');
+theme.hidden = false;
+
+function updateThemeButton() {
+  const dark = root.dataset.theme === 'dark';
+  theme.setAttribute('aria-pressed', dark);
+  theme.title = dark ? '切换到日间模式' : '切换到夜间模式';
+}
+
+updateThemeButton();
+theme.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  updateThemeButton();
+  try {
+    localStorage.setItem('theme', root.dataset.theme);
+  } catch {
+    // Theme switching still works with storage disabled.
+  }
 });
 
-// 初始化打字效果
-function initTyped() {
-  if (typeof Typed !== 'undefined' && document.querySelector('.typed-text')) {
-    new Typed('.typed-text', {
-      strings: ['阳光下做个孩子，风雨里做个大人', 'Be tough in bad times and be true in good times'],
-      startDelay: 300,
-      typeSpeed: 100,
-      loop: true,
-      backSpeed: 50,
-      showCursor: true
-    });
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('nav');
+menu.hidden = false;
+
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+}
+
+menu.addEventListener('click', () => {
+  const open = !nav.classList.contains('open');
+  setMenu(open);
+  if (open) nav.querySelector('a').focus();
+});
+document.querySelector('.site-header').addEventListener('focusout', event => {
+  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
+});
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
   }
+});
+
+const navLinks = [...nav.querySelectorAll('a')];
+const sections = navLinks.map(link => document.querySelector(link.hash));
+function markSection() {
+  const position = Math.max(110, window.innerHeight * 0.3);
+  let current = sections.length - 1;
+  while (current > 0 && sections[current].getBoundingClientRect().top > position) current--;
+  const active = navLinks[current];
+  if (active.hasAttribute('aria-current')) return;
+  nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  active.setAttribute('aria-current', 'location');
 }
 
-// 初始化技能条动画
-function initSkillBars() {
-  const skillBars = document.querySelectorAll('.skill-bar-fill');
-  
-  // 检测元素是否在视窗内
-  const isInViewport = function(element) {
-    const rect = element.getBoundingClientRect();
-    return (
-      rect.top >= 0 &&
-      rect.left >= 0 &&
-      rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
-      rect.right <= (window.innerWidth || document.documentElement.clientWidth)
-    );
-  };
-  
-  // 给在视窗内的技能条添加宽度
-  const handleScroll = function() {
-    skillBars.forEach(skillBar => {
-      if (isInViewport(skillBar) && !skillBar.classList.contains('animated')) {
-        skillBar.style.width = skillBar.getAttribute('data-width');
-        skillBar.classList.add('animated');
-      }
+markSection();
+window.addEventListener('scroll', markSection, { passive: true });
+window.addEventListener('resize', markSection);
+
+const more = document.querySelector('.more');
+const gallery = document.querySelector('#gallery');
+gallery.classList.add('collapsed');
+more.hidden = false;
+more.addEventListener('click', () => {
+  const collapsed = gallery.classList.toggle('collapsed');
+  more.setAttribute('aria-expanded', !collapsed);
+  more.querySelector('span').textContent = collapsed ? '查看全部 8 张' : '收起';
+});
+
+const viewer = document.querySelector('#viewer');
+const player = document.querySelector('#player');
+const media = player.querySelector('.media');
+
+// Keep ordinary links usable without dialog support or with modifier keys.
+function openInDialog(selector, dialog, render) {
+  if (!dialog.showModal) return;
+  document.querySelectorAll(selector).forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      render(link);
+      dialog.showModal();
     });
-  };
-  
-  // 监听滚动事件
-  window.addEventListener('scroll', handleScroll);
-  
-  // 初始加载检查
-  handleScroll();
-}
-
-// 初始化Fancybox配置
-function initFancybox() {
-  if (typeof $.fancybox !== 'undefined') {
-    // 自定义Fancybox配置
-    $.fancybox.defaults.animationEffect = "zoom";
-    $.fancybox.defaults.transitionEffect = "fade";
-    $.fancybox.defaults.buttons = [
-      "zoom",
-      "slideShow",
-      "fullScreen",
-      "download",
-      "thumbs",
-      "close"
-    ];
-  }
-}
-
-// 创建雪花效果
-function createSnowflakes() {
-  const snowflakesContainer = document.querySelector('.snowflakes-container');
-  if (!snowflakesContainer) return;
-  
-  const snowflakesCount = 50;
-  const symbols = ['❄', '❅', '❆', '✻', '✼', '❄', '❅', '❆', '✻', '✼'];
-  
-  for (let i = 0; i < snowflakesCount; i++) {
-    const snowflake = document.createElement('div');
-    snowflake.classList.add('snowflake');
-    snowflake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-    snowflake.style.left = `${Math.random() * 100}%`;
-    snowflake.style.animationDuration = `${Math.random() * 5 + 5}s`;
-    snowflake.style.animationDelay = `${Math.random() * 5}s`;
-    snowflake.style.opacity = Math.random();
-    snowflake.style.fontSize = `${Math.random() * 1.5 + 0.5}em`;
-    snowflakesContainer.appendChild(snowflake);
-  }
-}
-
-// 添加滚动动画
-function addScrollAnimation() {
-  const elements = document.querySelectorAll('.fade-in');
-  
-  // 检测元素是否在视窗内
-  const isInViewport = function(element) {
-    const rect = element.getBoundingClientRect();
-    return (
-      rect.top >= 0 &&
-      rect.left >= 0 &&
-      rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
-      rect.right <= (window.innerWidth || document.documentElement.clientWidth)
-    );
-  };
-  
-  // 处理滚动事件，为可见元素添加动画
-  const handleScroll = function() {
-    elements.forEach(element => {
-      if (isInViewport(element) && !element.classList.contains('animated')) {
-        element.classList.add('animated');
-        element.style.animationPlayState = 'running';
-      }
-    });
-  };
-  
-  // 监听滚动事件
-  window.addEventListener('scroll', handleScroll);
-  
-  // 初始加载检查
-  handleScroll();
-}
-
-// 浏览器标题切换效果
-(function() {
-  const originalTitle = document.title;
-  let titleTime;
-  
-  document.addEventListener('visibilitychange', function() {
-    if (document.hidden) {
-      document.title = '╭(°A°`)╮ 你怎么不看我了呜呜呜';
-      clearTimeout(titleTime);
-    } else {
-      document.title = '(ฅ>ω<*ฅ) 嘿嘿 ~' + originalTitle;
-      titleTime = setTimeout(function() {
-        document.title = originalTitle;
-      }, 2000);
-    }
   });
-})();
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
+let photos = [];
+let index = 0;
+
+function showImage(offset) {
+  index = (index + offset + photos.length) % photos.length;
+  const link = photos[index];
+  const image = viewer.querySelector('img');
+  image.alt = link.querySelector('img').alt;
+  image.src = link.href;
+  viewer.querySelector('.caption span').textContent = `${index + 1} / ${photos.length}　${image.alt}`;
+  viewer.querySelector('a').href = link.href;
+}
+
+openInDialog('[data-gallery] a', viewer, link => {
+  photos = [...link.parentElement.querySelectorAll('a')];
+  index = photos.indexOf(link);
+  showImage(0);
+});
+viewer.querySelector('.previous').addEventListener('click', () => showImage(-1));
+viewer.querySelector('.next').addEventListener('click', () => showImage(1));
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') showImage(-1);
+  if (event.key === 'ArrowRight') showImage(1);
+});
+let touchStart;
+viewer.addEventListener('touchstart', event => {
+  touchStart = event.touches.length === 1 ? event.touches[0] : null;
+});
+viewer.addEventListener('touchend', event => {
+  if (!touchStart) return;
+  const dx = event.changedTouches[0].clientX - touchStart.clientX;
+  const dy = event.changedTouches[0].clientY - touchStart.clientY;
+  if (Math.abs(dx) > Math.max(45, Math.abs(dy))) showImage(dx < 0 ? 1 : -1);
+});
+
+// Removing the iframe on close also stops playback and unloads the player scripts.
+openInDialog('[data-video], .playlists a', player, link => {
+  player.querySelector('a').href = link.href;
+  const frame = document.createElement('iframe');
+  frame.title = link.textContent.trim();
+  frame.allow = 'autoplay; encrypted-media; fullscreen';
+  if (link.id === 'qq') {
+    frame.sandbox = 'allow-scripts';
+    frame.srcdoc = '<!doctype html>' + document.querySelector('#qq-player').innerHTML;
+  } else if (link.id === 'apple') {
+    frame.src = 'https://embed.music.apple.com' + link.pathname;
+  } else {
+    frame.className = 'video';
+    frame.src = 'https://player.bilibili.com/player.html?bvid=' + link.pathname.split('/').pop();
+  }
+  media.append(frame);
+});
+player.addEventListener('close', () => media.replaceChildren());
+
+function loadScript(src) {
+  const script = document.createElement('script');
+  script.src = src;
+  document.head.append(script);
+}
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    observer.disconnect();
+    loadScript('https://v1.hitokoto.cn/?encode=js&select=%23hitokoto');
+    loadScript('https://sdk.jinrishici.com/v2/browser/jinrishici.js');
+  }, { rootMargin: '250px' });
+  observer.observe(document.querySelector('.quotes'));
+}
