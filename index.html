@@ -158,26 +158,27 @@
         <h2><img src="assets/icons/disk.svg" alt="">舞萌资源 <small>Downloads</small></h2>
         <div class="downloads">
           <article>
-            <h3>定数变化表</h3>
-            <p>按歌曲 ID 查询各难度在历代版本中的定数变化。</p>
+            <h3>定数变化表 <small>1,913 条 · <time datetime="2026-12-10">2026-12-10</time></small></h3>
+            <p>按歌曲 ID 查询历代定数，涵盖初代 maimai 至 FiNALE、DX 系列及后续版本。</p>
             <a class="download" href="assets/json/dschange.json" download>
               <svg class="icon" aria-hidden="true"><use href="#download"/></svg>dschange.json
             </a>
             <details>
-              <summary>查看结构示例</summary>
+              <summary>查看难度顺序和结构示例</summary>
+              <p>普通曲目的 ds 数组按 BASIC、ADVANCED、EXPERT、MASTER、Re:MASTER 排列，不含 EASY。旧国服以「舞萌」单列。以下节选自 BASIC 谱面。</p>
               <pre><code>{
   "8": {
     "id": "8",
     "name": "True Love Song",
     "ds": [
-      { "maimai": 4.0, "maimai PLUS": 4.0 }
+      { "舞萌": 4.0, "maimai": 4.0, "maimai FiNALE": 4.0, "maimai DX": 4, "maimai DX UNiVERSE PLUS": 5 }
     ]
   }
 }</code></pre>
             </details>
           </article>
           <article>
-            <h3>全部乐曲数据表</h3>
+            <h3>全部乐曲数据表 <small>1,994 条 · <time datetime="2026-12-10">2026-12-10</time></small></h3>
             <p>包含乐曲信息、定数、等级、谱师及各类音符数量。</p>
             <a class="download" href="assets/json/more_music_data.json" download>
               <svg class="icon" aria-hidden="true"><use href="#download"/></svg>more_music_data.json
@@ -189,13 +190,13 @@
     "id": "8",
     "title": "True Love Song",
     "type": "SD",
-    "ds": [5.0, 7.2, 10.2, 12.4],
-    "level": ["5", "7", "10", "12"],
+    "ds": [5.0, 7.9, 10.2, 12.4],
+    "level": ["5", "7+", "10", "12"],
     "cids": [1, 1, 1, 1],
     "charts": [
       { "notes": [63, 23, 8, 2], "charter": "-" },
       { "notes": [85, 27, 6, 4], "charter": "-" },
-      { "notes": [110, 56, 9, 2], "charter": "-" },
+      { "notes": [110, 56, 9, 2], "charter": "譜面-100号" },
       { "notes": [263, 14, 19, 6], "charter": "ニャイン" }
     ],
     "basic_info": { "bpm": "150", "from": "maimai" }
@@ -204,7 +205,7 @@
             </details>
           </article>
           <article>
-            <h3>曲目别名表</h3>
+            <h3>曲目别名表 <small>1,994 条 · <time datetime="2026-12-16">2026-12-16</time></small></h3>
             <p>按歌曲 ID 整理的别名，方便用简称和昵称搜歌。</p>
             <a class="download" href="assets/json/music_alias.json" download>
               <svg class="icon" aria-hidden="true"><use href="#download"/></svg>music_alias.json

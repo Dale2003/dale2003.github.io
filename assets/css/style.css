@@ -273,7 +273,8 @@ article {
   padding-block: 21px;
 }
 article + article { border-top: 1px solid var(--line); }
-article h3 { font-size: 17px; }
+article h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; font-size: 17px; }
+article h3 small { color: var(--muted); font-size: 13px; font-weight: 400; }
 article details { grid-column: 1 / -1; }
 article p { grid-column: 1; }
 .download {
